@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Geometric-Chain Lower Bound C_3e > 1.272558363897332140"
+  description: >-
+    Lean 4.36.0 and Mathlib v4.36.0 formalization proving existence of a finite
+    nonempty integer set A with |A + A| >= 2 and
+    |A - A| ^ 10^18 > |A + A| ^ 1272558363897332140, yielding the lower bound
+    C_3e > 1.272558363897332140 on the unnormalized single-set sum-difference
+    exponent (teorth/optimizationproblems constant 3e). Uses a 64-variable
+    resonant geometric-chain projection on the truncated two-variable numerical
+    semigroup {71 s + 72 t : s, t in <4, 5> cap [0, 250]}, two-temperature
+    partition-function counting, sharded strip bounds, and a Poincaré tail bound
+    over kernel lattice vectors.
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B30"
+    - "11P70"
+
+sources:
+  - title: "Projected two-variable numerical semigroup lower bound C_3e > 1.2725583638973 (PALOMAR-2026-12-02-000008 v1)"
+    authors:
+      - "Carson Olafson"
+    id: "https://github.com/carson-olaf/c3e-projected-semigroup-bound/tree/b11c5e3fc54dce67422aff1229b50216c36111f0"
+    type: "other"
+    location: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-02-000008&version=1"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduces the base projected two-variable numerical semigroup
+      M = {71 s + 72 t : s, t in <4, 5>} with unequal digit costs and proves
+      C_3e > 1.2725583638973 in Init-only Lean 4. This package adapts that base
+      alphabet (truncated to [0, 250]) and extends it with an L = 64 resonant
+      geometric-chain projection (A = 14149, B = 14184), two-temperature
+      partition-function counting, sharded residue-mod-72 strip bounds, and a
+      Poincaré tail bound to certify 18 decimal digits.
+  - title: "Sums and differences of finite sets"
+    authors:
+      - "Katalin Gyarmati"
+      - "François Hennecart"
+      - "Imre Z. Ruzsa"
+    id: "doi:10.7169/facm/1229618749"
+    type: "paper"
+    location: "https://doi.org/10.7169/facm/1229618749"
+    relationship: "background"
+    note: >-
+      Studies sum-difference exponent inequalities for finite integer sets and
+      simplex constructions.
+    author_endorsement: "not-contacted"
+  - title: "Sums of finite sets"
+    authors:
+      - "Imre Z. Ruzsa"
+    id: "doi:10.1007/978-1-4612-2418-1_21"
+    type: "paper"
+    location: "https://doi.org/10.1007/978-1-4612-2418-1_21"
+    relationship: "background"
+    note: >-
+      Classical background on sumset and difference-set cardinality exponents.
+    author_endorsement: "not-contacted"
+  - title: "Optimization Problems: Constant 3e (Unnormalized single-set sum-difference exponent)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/3e.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/3e.md"
+    relationship: "background"
+    note: >-
+      Problem registry tracking upper and lower bounds for C_3e.
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-02-000008"
+    relationship: "adapts"
+    note: >-
+      Prior Palomar entry by Carson Olafson ([O2026b],
+      carson-olaf/c3e-projected-semigroup-bound at commit
+      b11c5e3fc54dce67422aff1229b50216c36111f0) printing C_3e > 1.2725583638973
+      using the base {71 s + 72 t : s, t in <4, 5>} projected semigroup. This
+      package adapts that base alphabet (at U = 250) and the Init-only
+      HasCard/Sumset/Diffset Challenge.lean statement format, extending it with
+      an L = 64 geometric-chain layer. The certified value 1.272558363897332140
+      agrees to 13 decimal places and exceeds the printed bound by 3.214e-14
+      (below its 1e-13 printed precision).
+
+status:
+  scope: >-
+    Formalizes the L = 64 geometric-chain alphabet, carry-free Freiman
+    2-isomorphism, two-temperature finite-N counting, two-term Bonferroni
+    inclusion-exclusion bound over 63 overlapping adjacent-pair sum-saving
+    shifts, sharded residue-mod-72 difference strip certificates, Poincaré tail
+    bound, and kernel-checked fixed-point inequalities proving
+    PalomarC3e.c3e_world_record in Solution.lean with zero sorry; Challenge.lean
+    retains the single intentional sorry placeholder for comparator checking.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "PalomarC3e.c3e_world_record"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline numerical parameter optimization and outward-rounded rational
+        strip certificate generation, combined with AI-assisted Lean 4 proof
+        drafting.
+
+fidelity:
+  divergences: >-
+    The target theorem PalomarC3e.c3e_world_record states the concrete finite
+    witness inequality nDiff ^ 10^18 > nSum ^ 1272558363897332140 using
+    Init-only predicates HasCard, Sumset, and Diffset rather than defining C_3e
+    as a real supremum sSup; taking positive real logarithms gives
+    C_3e > 1.272558363897332140. The certified exponent is truncated to 18
+    decimal digits below the continuous partition-function ratio. The theorem
+    identifier PalomarC3e.c3e_world_record is retained to match comparator.json;
+    the certified value exceeds the printed bound of PALOMAR-2026-12-02-000008
+    (1.2725583638973) by 3.214e-14, below that entry's printed precision (1e-13).
+    Challenge.lean contains one sorry placeholder for Palomar comparator, whereas
+    Solution.lean and all C3eDual modules have zero sorry.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Unreviewed. Axiom footprint checked locally via AxiomAudit.lean.
+
+alignment:
+  namespace: "PalomarC3e"
+  statements:
+    - source: "teorth/optimizationproblems constant 3e finite witness inequality"
+      lean: "PalomarC3e.c3e_world_record"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves existence of a finite nonempty set A subset Z with |A + A| >= 2
+        and |A - A| ^ 10^18 > |A + A| ^ 1272558363897332140.
+    - source: "Finset integer-power sum-difference witness"
+      lean: "C3eDual.c3e_nat_record"
+      module: "C3eDual.NumericCert"
+      status: "proved"
+      note: >-
+        Finset-level exact integer-power inequality proved from
+        C3eDual.c3e_finset_record.
+    - source: "Two-temperature partition-function dominance"
+      lean: "C3eDual.ZSum_rpow_lt_ZDiff_cert"
+      module: "C3eDual.NumericCert"
+      status: "proved"
+      note: >-
+        Certifies (ZSum c3eAlphabet betaS_cert) ^ R_cert < ZDiff c3eAlphabet betaD_cert
+        at R_cert = 1272558363897332140 / 10^18.
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0. Adapts the base {71 s + 72 t}
+  projected <4, 5>^2 numerical semigroup alphabet and Init-only statement format
+  of Carson Olafson (PALOMAR-2026-12-02-000008 v1) and builds mathematically on
+  Ruzsa (1996) and Gyarmati-Hennecart-Ruzsa (2007).
