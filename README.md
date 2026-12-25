@@ -1,26 +1,29 @@
-# Lower Bound on the Sum-Difference Constant $C_{3e}$
+# Bounds on the Sum-Difference Constant $C_{3e}$
 
-Lean 4.36.0 formalization establishing the existence of a finite nonempty integer
-set $A \subset \mathbb{Z}$ with $|A + A| \ge 2$ and
+Lean 4.36.0 (`Mathlib v4.36.0`) formalizations of lower and upper bounds on
+the unnormalized single-set sum-difference exponent $C_{3e}$
+(`teorth/optimizationproblems` constant `3e`):
 
-$$|A - A|^{10^{18}} > |A + A|^{1272558363897332140},$$
-
-which implies $C_{3e} > 1.272558363897332140$ (`teorth/optimizationproblems`
-constant `3e`). Adapts the base projected numerical semigroup
-$\{71 s + 72 t : s, t \in \langle 4, 5 \rangle\}$ of Carson Olafson
-(`PALOMAR-2026-12-02-000008`, $C_{3e} > 1.2725583638973$), extending it with an
-$L = 64$ resonant geometric-chain layer; the certified value is higher than that
-printed bound by $3.214 \times 10^{-14}$ (smaller than its printed precision of
-$10^{-13}$).
+$$1.272558363897332140 < C_{3e} \le \frac{393}{295} = \frac{4}{3} - \frac{1}{885} \approx 1.33220339.$$
 
 ## Package Layout
 
-- `lower-bound-lean/` — Lean 4.36.0 + Mathlib v4.36.0 package (`Challenge.lean`,
-  `Solution.lean`, `AxiomAudit.lean`, `C3eDual/`, `comparator.json`, and
-  `formalization.yaml`).
+- [`lower-bound-lean/`](lower-bound-lean/) — Lower bound
+  $C_{3e} > 1.272558363897332140$ (`PALOMAR-2026-12-25-000094 v1`; finite set
+  $A \subset \mathbb{Z}$ with $|A + A| \ge 2$ and
+  $|A - A|^{10^{18}} > |A + A|^{1272558363897332140}$, adapting the projected
+  numerical semigroup $\{71 s + 72 t : s, t \in \langle 4, 5 \rangle\}$ of
+  Carson Olafson, `PALOMAR-2026-12-02-000008`, with an $L = 64$ resonant
+  geometric-chain layer).
+- [`upper-bound-lean/`](upper-bound-lean/) — Upper bound
+  $|A - A| \le |A + A|^{393/295}$ for every finite set $A$ with $|A| \ge 2$ in
+  an additive commutative group, and hence $1 \le C_{3e} \le 393/295 < 4/3$
+  (`SumDiffExponent.sum_diff_upper_bound`, `SumDiffExponent.C_3e_bounds`,
+  Comparator config `upper-bound-lean/comparator.json`).
 
-See [lower-bound-lean/README.md](lower-bound-lean/README.md) for the proof
-architecture, build commands, and scope notes.
+See [lower-bound-lean/README.md](lower-bound-lean/README.md) and
+[upper-bound-lean/README.md](upper-bound-lean/README.md) for proof
+architectures, literature comparisons, build commands, and scope notes.
 
 ## AI Assistance
 

@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An Upper Bound for the Sum-Difference Exponent C_3e"
+  description: >-
+    Lean 4.36.0 proof that |A - A| <= |A + A|^(393/295) for every finite set A
+    with |A| >= 2 in an additive commutative group, and hence
+    1 <= C_3e <= 393/295 = 4/3 - 1/885 < 4/3, via an asymmetric 2x2 translated-square
+    Shannon entropy inequality coupled with a single-collision difference-graph bound.
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B30"
+    - "11B13"
+    - "94A17"
+
+sources:
+  - title: "The relation between the invariants R and T"
+    authors:
+      - "G. A. Freiman"
+      - "V. P. Pigarev"
+    type: "paper"
+    location: "Number-theoretic studies in the Markov spectrum and in the structural theory of set addition (Russian), Kalinin. Gos. Univ., Moscow, 1973, pp. 172-174"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Establishes the classical upper bound |A - A| <= |A + A|^(4/3)."
+  - title: "Sums and differences of finite sets"
+    authors:
+      - "Katalin Gyarmati"
+      - "Francois Hennecart"
+      - "Imre Z. Ruzsa"
+    id: "doi:10.7169/facm/1229618749"
+    type: "paper"
+    location: "Functiones et Approximatio Commentarii Mathematici 37 (2007), no. 1, 175-186"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Studies sum-difference exponents and records the classical bounds."
+  - title: "One collision suffices"
+    authors:
+      - "Tomasz Hoogendijk"
+    id: "https://github.com/TomaszHoogendijk/palomar-proofs/tree/ce8c8119bfcea45edc41279cbd006ebbaaf65cf3/freiman-pigarev-palomar"
+    type: "other"
+    location: "Palomar Registry PALOMAR-2026-12-24-000129 v1 (commit ce8c811, 2026)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves |A - A| <= |A + A|^(4/3 - 1/912) = |A + A|^(405/304) using a
+      single-collision difference-graph argument and a symmetrized translated-square
+      entropy bound with coefficient 13/6 on I(U, V; Z). This formalization adapts
+      the single-collision framework and replaces the translated-square step with
+      an asymmetric conditional-independence bound giving coefficient 19/9, yielding
+      393/295 = 4/3 - 1/885.
+  - title: "Optimization Problems: Constant 3e (Unnormalized single-set sum-difference exponent)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/3e.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/3e.md"
+    relationship: "background"
+    note: "Public problem table defining C_3e and tracking upper and lower bounds."
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-24-000129"
+    relationship: "adapts"
+    note: >-
+      Prior Lean formalization proving C_3e <= 405/304 = 4/3 - 1/912
+      (TomaszHoogendijk/palomar-proofs @ ce8c811). This package adapts the
+      difference-graph collision framework and sharpens the translated-square
+      entropy inequality to prove C_3e <= 393/295 = 4/3 - 1/885.
+
+status:
+  scope: >-
+    Proofs of SumDiffExponent.sum_diff_upper_bound and SumDiffExponent.C_3e_bounds
+    in Solution.lean on Mathlib v4.36.0. The sorry_count of 0 excludes the two
+    intentional Comparator placeholders in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "SumDiffExponent.sum_diff_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "SumDiffExponent.C_3e_bounds"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline linear-programming analysis over elementary Shannon submodularity
+        inequalities identified the asymmetric conditional-independence weights
+        yielding the 19/9 translated-square bound outside Lean (search scripts not
+        included). AI tools assisted with drafting and revising the Lean 4.36.0
+        proof modules.
+
+fidelity:
+  divergences: >-
+    SumDiffExponent.sum_diff_upper_bound holds for every finite set A with
+    2 <= A.card in an additive commutative group. SumDiffExponent.C_3e is defined
+    as sInf {C : Real | IsAdmissible3e C} over finite nonempty subsets A of Int,
+    with singleton sets |A| = 1 handled directly in SumDiffExponent/Main.lean.
+    Upper bound proved for all abelian groups (stronger than the Z-only definition);
+    none otherwise.
+
+review:
+  status: "unreviewed"
+  notes: "No independent referee report is included."
